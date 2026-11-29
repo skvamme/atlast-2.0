@@ -3,7 +3,7 @@
 
 VERSION = 2.0
 
-COPTIONS = -g -Wall -Wno-deprecated-non-prototype
+COPTIONS = -g -Wall -Wno-deprecated-non-prototype -std=c99  
 #COPTIONS = -O3 -Wall
 
 # For linux
