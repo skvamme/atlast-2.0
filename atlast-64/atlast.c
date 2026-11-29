@@ -11,12 +11,13 @@
                 This program is in the public domain.
 
 */
-
+#define _XOPEN_SOURCE 500 /* To make usleap work */
+#include <stdlib>
 #include <stdio.h>
 #include <ctype.h>
-#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+#include <sys/select.h>
 #include <time.h>
 
 #ifdef ALIGNMENT
@@ -47,7 +48,8 @@
 #define EVALUATE                      /* The EVALUATE primitive */
 #define FILEIO                        /* File I/O primitives */
 #define MATH                          /* Math functions */
-#define SERIAL			/* Serial port functions */
+// #define RANDOM				/* Random functions '/
+// #define SERIAL			/* Serial port functions */
 #define MEMMESSAGE                    /* Print message for stack/heap errors */
 #define PROLOGUE                      /* Prologue processing and auto-init */
 #define REAL                          /* Floating point numbers */
@@ -332,7 +334,7 @@ void set_raw_tty_mode(int fd)
 			ECHO |     /* disable character echo */
 			ECHOE |    /* disable visual erase */
 			ECHOK |    /* disable echo newline after kill */
-			ECHOKE |   /* disable visual kill with bs-sp-bs */
+//			ECHOKE |   /* disable visual kill with bs-sp-bs */
 			ECHONL |   /* disable echo nl when echo off */
 			ISIG | 	   /* disable tty-generated signals */
 			IEXTEN);   /* disable extended input processing */
@@ -1596,6 +1598,7 @@ prim P_tan()                          /* Tangent */
     Mathfunc(tan);
 }
 
+#ifdef RANDOM
 prim P_srandom()			/* Random seed,  int -- */
 {
 	Sl(1);
@@ -1627,7 +1630,7 @@ prim P_maxrandom()        /* Random between 0 and max, intmax -- int  */
 
   S0 = x/bs;
 }
-
+#endif /* RANDOM */
 #undef Mathfunc
 #endif /* MATH */
 #endif /* REAL */
@@ -3096,9 +3099,11 @@ static struct primfcn primt[] = {
     {"0SIN", P_sin},
     {"0SQRT", P_sqrt},
     {"0TAN", P_tan},
+#ifdef RANDOM
     {"0SRANDOM", P_srandom},
     {"0RANDOM", P_random},
     {"0MAXRANDOM", P_maxrandom},
+#endif /* RANDOM */
 #ifdef ANSIFLOAT
     {"0FACOS", P_acos},
     {"0FASIN", P_asin},
