@@ -8,8 +8,6 @@ COPTIONS = -g -Wall -Wno-deprecated-non-prototype -std=c99
 
 # For linux
  CC = gcc
-# For freeBSD and other UNIX
-# CC = cc
 
 LIBRARIES = -lm
 
