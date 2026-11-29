@@ -23,7 +23,7 @@
 #ifdef ALIGNMENT
 #include <memory.h>
 #endif
-
+ 
 /*  Custom configuration.  If the tag CUSTOM has been defined (usually on
     the compiler call line), we include the file "atlcfig.h", which may
     then define INDIVIDUALLY and select the subpackages needed for its
